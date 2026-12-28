@@ -7,7 +7,7 @@ async function open(raw){
  const url=URL.createObjectURL(new Blob([u8(o.key)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
  const hb=URL.createObjectURL(new Blob([u8(o.hb)],{type:'application/pdf'}));
  document.body.innerHTML=o.html.replaceAll('files/instructor_key.xlsx',url).replaceAll('files/trainer_handbook.pdf',hb);
- const s=document.createElement('script');s.src='assets/app.js';document.body.append(s);
+ const s=document.createElement('script');s.src='assets/app.js?v=77123f9d';document.body.append(s);
  document.querySelector('#lock').onclick=()=>{ses.set(null);location.hash='';location.reload()};
 }
 form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;msg.className='hint';msg.textContent='กำลังตรวจรหัสผ่าน…';
