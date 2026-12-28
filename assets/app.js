@@ -1,5 +1,5 @@
 {
-const P='cmc-teach-v1:';
+const P='cmc-teach-v1:',REL={};
 const store={get(k){try{return localStorage.getItem(P+k)}catch(e){return null}},set(k,v){try{v===null||v===''?localStorage.removeItem(P+k):localStorage.setItem(P+k,v)}catch(e){}},
  all(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(P))o[k.slice(P.length)]=localStorage.getItem(k)}}catch(e){}return o}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -185,7 +185,7 @@ function cell(el){const c=CELLS[el.dataset.cell],st=document.createElement('div'
  const lazy=c.lazy||['hist','pareto','imr','scatter','compare'].includes(el.dataset.cell);let open=!lazy;
  const go=first=>{const p=vals();if(c.pre)c.pre(el,p);if(!open){o.innerHTML='<p class="hint">คำนวณใน Excel ก่อน แล้วกด ▶ คำนวณ เพื่อตรวจผล</p>';return}c.run(o,p,first,el)};
  box.addEventListener('input',e=>{const u=e.target.parentElement.querySelector('output');if(u)u.textContent=e.target.value;if(!c.btn)go()});
- $('.run',el).onclick=()=>{open=true;go()};$('.rs',el).onclick=()=>{box.innerHTML=init;open=!lazy;go(true)};go(true)}
+ $('.run',el).onclick=()=>{open=true;go()};$('.rs',el).onclick=()=>{box.innerHTML=init;release();open=!lazy;go(true)};go(true)}
 /* ---------- ช่องกรอกที่บันทึกอัตโนมัติ ---------- */
 const fit=t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,t.classList.contains('cellin')?38:44)+'px'};
 function bind(root){$$('[data-k]',root).forEach(e=>{const v=store.get(e.dataset.k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}if(e.tagName==='TEXTAREA')fit(e)});prog()}
@@ -206,6 +206,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='copyrep')copy(plain($('#reppv')),b);
  if(a==='file'){e.preventDefault();const o=b.textContent;b.textContent='กำลังเตรียมไฟล์…';try{const r=await fetch(b.dataset.u);if(!r.ok)throw 0;const bl=await r.blob();b.textContent=o;await save(b.dataset.n,bl,b)}catch(x){b.textContent=o;say(b,'ดาวน์โหลดไม่ได้')}}});
 document.addEventListener('change',e=>{if(e.target.id!=='impf'||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{const m=$('#impm');try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let n=0;Object.entries(o).forEach(([k,v])=>{if(typeof v==='string'){store.set(k,v);n++}});m.textContent=`นำเข้าแล้ว ${n} ช่อง`;bind(document)}catch(x){m.textContent='ไฟล์นี้ไม่ใช่ไฟล์คำตอบของเว็บนี้'}};r.readAsText(e.target.files[0])});
+/* ---------- เปิดไฟล์ตามเวลาอบรม (ใช้เวลาของเซิร์ฟเวอร์ ถ้าอ่านไม่ได้ใช้เวลาเครื่อง) ---------- */
+let skew=null;
+const opened=f=>!REL[f]||skew!==null&&Date.now()+skew>=Date.parse(REL[f]);
+function release(){$$('.rel').forEach(s=>{if(!opened(s.dataset.f))return;const a=document.createElement('a'),u='files/'+s.dataset.f+'.xlsx';a.href=u;a.download=s.dataset.n;a.dataset.act='file';a.dataset.u=u;a.dataset.n=s.dataset.n;a.textContent=s.dataset.n;s.replaceWith(a)});
+ $$('[data-cell=hunt] [data-p=set] option').forEach(o=>{const f={clean:'set1_clean',nov:'set2_student'}[o.value],k=f&&!opened(f);o.disabled=!!k;o.hidden=!!k})}
+if(Object.keys(REL).length){fetch('favicon.svg',{method:'HEAD',cache:'no-store'}).then(r=>{const d=Date.parse(r.headers.get('date'));skew=d?d-Date.now():0;release()}).catch(()=>{skew=0;release()});setInterval(release,2e4)}
 /* ---------- ผู้ช่วย AI ---------- */
 const TEACH=P.includes('teach');
 function fillAI(){$$('mark[data-from]').forEach(m=>{const v=(store.get(m.dataset.from)||'').trim();m.textContent=v||'[คำตอบของฉัน]'});const d=store.get('g:dept');$$('mark[data-dept]').forEach(m=>m.textContent=d?'แผนก'+d+'ในโรงงานอาหาร':'โรงงานอาหารทั่วไป');const o=$('#pbo');if(o)o.innerText=$('#pbk').value+'\nเรื่อง: '+($('#pbt').value.trim()||'[เรื่อง]')+($('#pbd').value.trim()?'\nข้อมูลสมมติ: '+$('#pbd').value.trim():'')+'\nตอบเป็นภาษาไทย ไม่เกิน 8 บรรทัด'}
@@ -242,7 +248,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='mf')return;const q=e.tar
 /* ---------- เส้นทาง ---------- */
 const SITE=document.title,main=$('#main'),pages=$$('template[data-page]').map(t=>t.dataset.page);let cur='';
 function route(){const h=(location.hash||'#home').slice(1),m=h.match(/^s([123])-\d[A-E]?$/),p=m?'day'+m[1]:pages.includes(h)?h:'home';
- if(p!==cur){cur=p;main.innerHTML='';main.append($(`template[data-page="${p}"]`).content.cloneNode(true));$$('.cell',main).forEach(cell);if(window.top!==window.self)$$('[data-act=print]',main).forEach(x=>x.remove());bind(main);fillAI();dash();$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+ if(p!==cur){cur=p;main.innerHTML='';main.append($(`template[data-page="${p}"]`).content.cloneNode(true));$$('.cell',main).forEach(cell);if(window.top!==window.self)$$('[data-act=print]',main).forEach(x=>x.remove());bind(main);release();fillAI();dash();$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
  document.title=p==='home'?SITE:$('h1',main).textContent+' — '+SITE;
  const t=m&&document.getElementById(h);if(t&&t.tagName==='DETAILS')t.open=true;t?t.scrollIntoView():window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
