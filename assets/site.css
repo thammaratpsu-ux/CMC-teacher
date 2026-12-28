@@ -60,6 +60,15 @@ details.ws,details.pl{border:1px solid var(--accent);border-radius:10px;backgrou
 .rel b{display:block;font-weight:600;color:var(--muted)}.rel small{color:var(--muted);font-size:13.5px}
 .aic ol{margin:2px 0 0;padding-left:20px}.aic>b{color:var(--ink)}
 
+/* ส่งคำตอบ */
+.af{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 4px;align-items:end}.af b{flex:1 0 100%;font-size:14px}.af label{font-size:14px;display:flex;flex-direction:column;gap:2px;min-width:0}.af input{width:120px}.af select{max-width:230px}
+.snd{margin:10px 0 2px}.ws>.snd{padding:0 16px 12px}.sm{margin-left:10px;font-size:14px;color:var(--muted)}.sm.err{color:var(--err)}.sr:not(:empty){margin-top:8px;border-left:4px solid var(--accent);padding:4px 12px;font-size:15px}.sr p{margin:4px 0}.sr ul{margin:4px 0;padding-left:20px}
+input.good,select.good,textarea.good{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}input.bad,select.bad,textarea.bad{border-color:var(--err);box-shadow:inset 3px 0 0 var(--err)}
+#colbox{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;margin:-8px 0 16px;color:var(--muted)}#colbox b{color:var(--ink)}#colbox button{font-size:13px;padding:3px 9px}
+dialog{border:1px solid var(--line);border-top:6px solid var(--amber,var(--accent));border-radius:10px;background:var(--panel);color:var(--ink);width:min(94vw,520px);padding:18px 22px}dialog::backdrop{background:#0008}dialog h2{margin-top:0}
+.sx{overflow-x:auto}.lk{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0 2px;cursor:pointer;font:inherit}
+@media print{.snd,#colbox{display:none!important}}
+
 /* ตัวบอกสถานะและกล่องเน้น ตามรูปแบบเว็บ tsa */
 .side{border-top:6px solid var(--amber)}.brand{margin-bottom:4px;color:var(--accent)}main h1{color:var(--accent)}
 .engine{display:flex;align-items:center;gap:8px;margin:16px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted);line-height:1.5}
