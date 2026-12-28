@@ -5,7 +5,8 @@ async function open(raw){
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(E.iv)},k,u8(E.ct))));
  const url=URL.createObjectURL(new Blob([u8(o.key)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
- document.body.innerHTML=o.html.replaceAll('files/instructor_key.xlsx',url);
+ const hb=URL.createObjectURL(new Blob([u8(o.hb)],{type:'application/pdf'}));
+ document.body.innerHTML=o.html.replaceAll('files/instructor_key.xlsx',url).replaceAll('files/trainer_handbook.pdf',hb);
  const s=document.createElement('script');s.src='assets/app.js';document.body.append(s);
  document.querySelector('#lock').onclick=()=>{ses.set(null);location.hash='';location.reload()};
 }

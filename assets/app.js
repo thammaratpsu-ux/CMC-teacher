@@ -223,12 +223,13 @@ window.addEventListener('dash',dash);
 function score(){const t=$('#sc');if(!t)return;$$('tbody tr',t).forEach(r=>{const i=$$('input',r),v=i.map(x=>x.value===''?null:+x.value),bad=i.some((x,k)=>v[k]!==null&&(v[k]<0||v[k]>+x.max)),full=v.every(x=>x!==null),s=v.reduce((a,b)=>a+(b||0),0);$('.sum',r).textContent=v.some(x=>x!==null)?f(s,0):'';const e=$('.res',r);e.textContent=bad?'คะแนนเกินช่วง':!full?(v.some(x=>x!==null)?'ยังไม่ครบ':''):s>=60?'ผ่าน':'ไม่ผ่าน';e.className='res '+(bad||(full&&s<60)?'err':full?'ok':'')})}
 document.addEventListener('input',e=>{if(e.target.closest('#sc'))score()});
 document.addEventListener('click',e=>{if(e.target.id==='sccopy')copy([...$('#sc').rows].map(r=>[...r.cells].map(c=>c.querySelector('input')?c.querySelector('input').value:c.textContent).join('\t')).join('\n'),e.target)});
+document.addEventListener('input',e=>{if(e.target.id!=='mf')return;const q=e.target.value.trim();$$('#mt tbody tr').forEach(r=>r.hidden=q&&!r.textContent.includes(q))});
 /* ---------- เส้นทาง ---------- */
 const SITE=document.title,main=$('#main'),pages=$$('template[data-page]').map(t=>t.dataset.page);let cur='';
-function route(){const h=(location.hash||'#home').slice(1),m=h.match(/^s([123])-\d$/),p=m?'day'+m[1]:pages.includes(h)?h:'home';
+function route(){const h=(location.hash||'#home').slice(1),m=h.match(/^s([123])-\d[A-E]?$/),p=m?'day'+m[1]:pages.includes(h)?h:'home';
  if(p!==cur){cur=p;main.innerHTML='';main.append($(`template[data-page="${p}"]`).content.cloneNode(true));$$('.cell',main).forEach(cell);if(window.top!==window.self)$$('[data-act=print]',main).forEach(x=>x.remove());bind(main);dash();score();$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
  document.title=p==='home'?SITE:$('h1',main).textContent+' — '+SITE;
- const t=m&&document.getElementById(h);t?t.scrollIntoView():window.scrollTo(0,0)}
+ const t=m&&document.getElementById(h);if(t&&t.tagName==='DETAILS')t.open=true;t?t.scrollIntoView():window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 /* สถานะการบันทึกคำตอบ */
 {const e=$('#engine'),x=$('#engineText');let ok=false;try{localStorage.setItem(P+'_t','1');ok=localStorage.getItem(P+'_t')==='1';localStorage.removeItem(P+'_t')}catch(_){}

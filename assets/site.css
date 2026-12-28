@@ -13,7 +13,7 @@ main{padding:34px clamp(16px,4vw,56px) 80px;max-width:1040px;width:100%;min-widt
 main h1{font-size:30px;line-height:1.3;margin:0 0 6px}main h2{font-size:22px;margin:42px 0 10px;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:8px}main h3{font-size:18px;margin:26px 0 6px}
 .lede{color:var(--muted);font-size:17px;margin:0 0 18px}.lede b{color:var(--ink)}
 .objectives{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:18px 0}.objectives>b{display:block}.objectives p{margin:4px 0}.objectives ul,.objectives ol{margin:0;padding-left:22px}
-.callout{background:var(--accent-soft);padding:12px 16px;border-radius:8px;margin:16px 0}.callout.warn{background:var(--mark)}.callout ol{margin:4px 0;padding-left:22px}
+.callout{background:var(--accent-soft);padding:12px 16px;border-radius:8px;margin:16px 0}.callout.warn{background:var(--mark)}.callout ol,.callout ul{margin:4px 0;padding-left:22px}
 .formula{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:600}
 table.t{border-collapse:collapse;margin:12px 0;font-size:15px;display:block;overflow-x:auto;line-height:1.6}table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;min-width:72px}table.t th{background:var(--panel)}
 table.wt{display:table;width:100%;table-layout:auto}table.wt td.in{padding:3px;min-width:110px;background:var(--panel)}
@@ -46,6 +46,12 @@ details.ws,details.pl{border:1px solid var(--accent);border-radius:10px;backgrou
 @media(max-width:640px){.ws summary small{float:none;display:block}}
 .ov{text-decoration:overline;text-decoration-thickness:1.5px}
 
+.tb{display:flex;gap:2px;margin:12px 0;font-size:13.5px;line-height:1.35}.tb span{background:var(--accent-soft);padding:7px 10px;min-width:58px}.tb span:nth-child(2){background:var(--accent);color:var(--panel)}
+.mods{display:grid;gap:8px}.mod{border:1px solid var(--line);border-radius:10px;background:var(--panel);scroll-margin-top:64px}.mod+.mod.kit{margin-top:8px}.mod summary{display:flex;gap:12px;align-items:flex-start;list-style:none;padding:11px 14px}.mod summary::-webkit-details-marker{display:none}.mod summary>b{background:var(--accent);color:var(--panel);border-radius:6px;padding:1px 9px;font-size:14px;flex:none}.mod summary small{display:block;font-weight:400;color:var(--muted);font-size:14px}.mod summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1.2;color:var(--accent)}.mod[open] summary::after{content:"−"}
+.mb{padding:0 16px 14px}.mg{display:grid;grid-template-columns:1fr 1.2fr;gap:6px 26px}.mg>*{min-width:0}.mb h4{margin:6px 0 2px;font-size:15px;color:var(--accent)}.mb ol{margin:4px 0;padding-left:22px}.try{background:var(--code);border-radius:8px;padding:10px 14px;margin-top:10px}.try textarea{margin-top:6px}
+.steps li{margin:8px 0;padding-left:4px}.steps .q{display:block;font-weight:600}.steps .r{display:block;color:var(--muted);font-size:15px}#mf{width:min(100%,360px);font-size:16px}.more>h3:first-of-type{margin-top:0}
+@media(max-width:640px){.mg{grid-template-columns:minmax(0,1fr)}.tb{font-size:12.5px}.tb span{padding:6px 7px}}
+
 /* ตัวบอกสถานะและกล่องเน้น ตามรูปแบบเว็บ tsa */
 .side{border-top:6px solid var(--amber)}.brand{margin-bottom:4px;color:var(--accent)}main h1{color:var(--accent)}
 .engine{display:flex;align-items:center;gap:8px;margin:16px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted);line-height:1.5}
@@ -55,7 +61,8 @@ input,textarea,button{accent-color:var(--accent)}
 @media(max-width:860px){.engine{margin:10px 0}}
 
 /* ฉบับผู้สอน */
-details.tg{border:1px solid var(--amber);border-left-width:6px;border-radius:10px;background:var(--panel);margin:18px 0}.tg table.t th{background:var(--mark)}.kv th{white-space:nowrap}
+.tm{border:1px solid var(--amber);border-left-width:6px;border-radius:8px;padding:8px 14px;margin-top:10px}.tm .t,.tg .kv{margin:6px 0;width:100%;display:table}.tm th{width:104px}
+details.tg{border:1px solid var(--amber);border-left-width:6px;border-radius:10px;background:var(--panel);margin:18px 0}.tg table.t th,.tm table.t th{background:var(--mark)}.kv th{white-space:nowrap}
 .lockb{margin-top:16px;width:100%}#sc input{width:78px}#sc .sum{font-weight:700}
 .gate{min-height:100vh;display:grid;place-items:center;padding:20px}.gate form{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--amber);border-radius:10px;padding:26px 28px;width:min(100%,430px)}.gate h1{color:var(--accent);font-size:23px;line-height:1.4;margin:0 0 6px}.gate p{margin:6px 0 14px}.gate label{font-weight:600;font-size:15px}.gate input{width:100%;font-size:17px;padding:10px;margin:4px 0 12px}.gate button{width:100%;background:var(--accent);border-color:var(--accent);color:var(--panel);font-size:16px;padding:10px}.gate button:disabled{opacity:.6}
 @media(max-width:640px){.kv th{white-space:normal;min-width:84px}}
