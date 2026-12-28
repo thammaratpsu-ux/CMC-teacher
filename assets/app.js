@@ -195,11 +195,10 @@ function say(btn,m){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.t
 async function copy(t,btn){try{await navigator.clipboard.writeText(t);say(btn,'คัดลอกแล้ว')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();say(btn,ok?'คัดลอกแล้ว':'คัดลอกไม่ได้')}}
 function plain(n){ // ใบงาน -> ข้อความ
  const L=[];const val=e=>e.type==='checkbox'?(e.checked?'[x]':'[ ]'):(e.value.trim()||'—');
- const walk=x=>{let s='';x.childNodes.forEach(c=>{if(c.nodeType===3)s+=c.textContent;else if(c.matches?.('[data-k]'))s+=val(c);else if(c.matches?.('button,select:not([data-k])'))s+='';else s+=walk(c)});return s};
+ const walk=x=>{let s='';x.childNodes.forEach(c=>{if(c.nodeType===3)s+=c.textContent;else if(c.matches?.('[data-k]'))s+=val(c);else if(c.matches?.('button,.aib,select:not([data-k])'))s+='';else s+=walk(c)});return s};
  $$('h2,h3,p,li,tr',n).forEach(e=>{if(e.closest('tr')&&e.tagName!=='TR')return;if(e.closest('li')&&e.tagName==='P')return;L.push(e.tagName==='TR'?[...e.cells].map(c=>walk(c).trim()).join(' | '):(/^H/.test(e.tagName)?'\n':'')+walk(e).trim())});return L.join('\n').trim()}
 async function save(name,data){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
- if(a==='copyprompt')copy(b.closest('blockquote').querySelector('p').textContent.replace(/^คำสั่ง:\s*/,'').replace(/^[“"]|[”"]$/g,''),b);
  if(a==='copyws')copy(plain(b.closest('details').querySelector('.wsb')),b);
  if(a==='clearws'){if(b.dataset.sure){$$('[data-k]',b.closest('details')).forEach(x=>{if(/^g:/.test(x.dataset.k))return;store.set(x.dataset.k,null);if(x.type==='checkbox')x.checked=false;else x.value='';if(x.tagName==='TEXTAREA')fit(x)});delete b.dataset.sure;b.textContent='ล้างคำตอบ';prog()}else{b.dataset.sure=1;b.textContent='กดอีกครั้งเพื่อล้าง';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='ล้างคำตอบ'}},3500)}}
  if(a==='print')window.print();
@@ -207,6 +206,22 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='copyrep')copy(plain($('#reppv')),b);
  if(a==='file'){e.preventDefault();const o=b.textContent;b.textContent='กำลังเตรียมไฟล์…';try{const r=await fetch(b.dataset.u);if(!r.ok)throw 0;const bl=await r.blob();b.textContent=o;await save(b.dataset.n,bl,b)}catch(x){b.textContent=o;say(b,'ดาวน์โหลดไม่ได้')}}});
 document.addEventListener('change',e=>{if(e.target.id!=='impf'||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{const m=$('#impm');try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;let n=0;Object.entries(o).forEach(([k,v])=>{if(typeof v==='string'){store.set(k,v);n++}});m.textContent=`นำเข้าแล้ว ${n} ช่อง`;bind(document)}catch(x){m.textContent='ไฟล์นี้ไม่ใช่ไฟล์คำตอบของเว็บนี้'}};r.readAsText(e.target.files[0])});
+/* ---------- ผู้ช่วย AI ---------- */
+const TEACH=P.includes('teach');
+function fillAI(){$$('mark[data-from]').forEach(m=>{const v=(store.get(m.dataset.from)||'').trim();m.textContent=v||'[คำตอบของฉัน]'});const d=store.get('g:dept');$$('mark[data-dept]').forEach(m=>m.textContent=d?'แผนก'+d+'ในโรงงานอาหาร':'โรงงานอาหารทั่วไป');const o=$('#pbo');if(o)o.innerText=$('#pbk').value+'\nเรื่อง: '+($('#pbt').value.trim()||'[เรื่อง]')+($('#pbd').value.trim()?'\nข้อมูลสมมติ: '+$('#pbd').value.trim():'')+'\nตอบเป็นภาษาไทย ไม่เกิน 8 บรรทัด'}
+function wsText(box){const w=box.closest('.wsb');if(!w)return'';const b4=x=>box.compareDocumentPosition(x)&2,L=[];let n=0;
+ [...w.children].forEach(c=>{if(!b4(c)||c.matches('.ai'))return;if(c.matches('table')){const r=[...c.rows].filter(t=>$$('[data-k]',t).some(x=>x.value.trim()));if(r.length){n+=r.length;L.push([...c.rows[0].cells].map(t=>t.textContent.trim()).join(' | '));r.forEach(t=>L.push([...t.cells].map(q=>{const i=$('[data-k]',q);return i?i.value.trim()||'—':q.textContent.trim()}).join(' | ')))}}
+  else $$('p,li',c).concat(c.matches('p')?[c]:[]).forEach(q=>{const i=$$('input[data-k]:not([type=checkbox])',q);if(!i.length||/^(ชื่อ|ทีม|คู่ที่|กลุ่ม|บริษัท):/.test(q.textContent.trim()))return;if(i.some(x=>x.value.trim())){n++;L.push(q.textContent.replace(/\s+/g,' ').trim()+' '+i.map(x=>x.value.trim()).join(' / '))}})});return n?L.join('\n'):''}
+function aiPrompt(box){const s=$('.pr',box),c=s.cloneNode(true);let need=null;
+ const w=$$('mark',c);for(const m of w){if(m.dataset.from&&!(store.get(m.dataset.from)||'').trim())need=need||$(`textarea[data-k="${CSS.escape(m.dataset.from)}"]`);if(m.dataset.ws){const t=wsText(box);if(t)m.textContent='\n'+t;else need=need||$('[data-k]',box.closest('.wsb').querySelector('table.wt,ol')||box.closest('.wsb'))}}
+ if(s.id==='pbo'&&!$('#pbt').value.trim())need=$('#pbt');
+ $$('br',c).forEach(x=>x.replaceWith('\n'));return{t:c.textContent.replace(/ +\n/g,'\n').trim(),need:TEACH?null:need}}
+function copySync(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;const box=b.closest('.ai,.aix'),m=$('.aim',box),{t,need}=aiPrompt(box),tell=(x,bad)=>{m.textContent=x;m.className='aim'+(bad?' err':' ok')};
+ if(need){e.preventDefault();tell('เขียนคำตอบของตนเองก่อน แล้วจึงถาม AI',1);need.focus();return}
+ if(/\S+@\S+\.\S+|\d{9,}|0\d{1,2}[- ]\d{3}[- ]\d{3,4}|\d-\d{4}-\d{5}/.test(t)){e.preventDefault();tell('พบอีเมลหรือเลขยาวคล้ายข้อมูลส่วนบุคคล ลบออกก่อน',1);return}
+ const ok=copySync(t);if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});tell(b.dataset.ai==='1'?'คัดลอกแล้ว วางในช่องแชต (Ctrl+V)':'คัดลอกแล้ว')});
+document.addEventListener('input',fillAI);document.addEventListener('change',e=>{if(e.target.id==='impf')setTimeout(fillAI,400)});
 /* ---------- Dashboard ---------- */
 function dash(){const E=$('#dashboard');if(!E)return;const v=k=>($(`[data-k="d:${k}"]`)||{}).value||'',K=KPI[v('k')||'plan'],ln=v('ln'),sh=v('sh'),d0=v('from')||'2026-11-01',ok=(d,s,l)=>(!ln||l===ln)&&(!sh||s===sh),R=K.rows().filter(r=>ok(r.d,r.sh,r.ln)),A=R.filter(r=>r.d<'2026-11-01'),B=R.filter(r=>r.d>=d0),x=rate(K,A),y=rate(K,B),tg=v('t')===''?NaN:+v('t'),dg=K.u==='%'?1:2,hit=Number.isFinite(tg)?(K.up?y>=tg:y<=tg):null;
  $('#dh').textContent=v('h')||'เขียนหัวเรื่องที่บอกข้อสรุปในช่องด้านบน';$('#ds').textContent=[v('team'),K.t,ln||'ทั้งสองไลน์',sh||'ทั้งสองกะ','ข้อมูลจำลอง'].filter(Boolean).join(' · ');
@@ -227,7 +242,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='mf')return;const q=e.tar
 /* ---------- เส้นทาง ---------- */
 const SITE=document.title,main=$('#main'),pages=$$('template[data-page]').map(t=>t.dataset.page);let cur='';
 function route(){const h=(location.hash||'#home').slice(1),m=h.match(/^s([123])-\d[A-E]?$/),p=m?'day'+m[1]:pages.includes(h)?h:'home';
- if(p!==cur){cur=p;main.innerHTML='';main.append($(`template[data-page="${p}"]`).content.cloneNode(true));$$('.cell',main).forEach(cell);if(window.top!==window.self)$$('[data-act=print]',main).forEach(x=>x.remove());bind(main);dash();score();$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
+ if(p!==cur){cur=p;main.innerHTML='';main.append($(`template[data-page="${p}"]`).content.cloneNode(true));$$('.cell',main).forEach(cell);if(window.top!==window.self)$$('[data-act=print]',main).forEach(x=>x.remove());bind(main);fillAI();dash();$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')})}
  document.title=p==='home'?SITE:$('h1',main).textContent+' — '+SITE;
  const t=m&&document.getElementById(h);if(t&&t.tagName==='DETAILS')t.open=true;t?t.scrollIntoView():window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();

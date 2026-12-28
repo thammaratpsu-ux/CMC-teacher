@@ -52,6 +52,12 @@ details.ws,details.pl{border:1px solid var(--accent);border-radius:10px;backgrou
 .steps li{margin:8px 0;padding-left:4px}.steps .q{display:block;font-weight:600}.steps .r{display:block;color:var(--muted);font-size:15px}#mf{width:min(100%,360px);font-size:16px}.more>h3:first-of-type{margin-top:0}
 @media(max-width:640px){.mg{grid-template-columns:minmax(0,1fr)}.tb{font-size:12.5px}.tb span{padding:6px 7px}}
 
+.ai{border:1px dashed var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0}.aih{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14.5px}.aih b{color:var(--accent)}.aih span{color:var(--muted)}.aih em{margin-left:auto;font-style:normal;font-size:13px;background:var(--accent);color:var(--panel);border-radius:5px;padding:1px 9px}.aih em.op{background:none;color:var(--muted);border:1px solid var(--line)}
+.pr{margin:6px 0 8px;font-size:15px;line-height:1.65;overflow-wrap:anywhere}.pr mark{border-radius:4px}.aib{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.aib .go{text-decoration:none;border-color:var(--accent);color:var(--accent);background:var(--panel);font-weight:600}.aim{font-size:14px}.aic{margin:8px 0 0;font-size:14.5px;color:var(--muted)}.ain{display:block;margin-top:10px;font-size:15px}
+.aix{margin-top:8px;font-size:15px}.aix summary{padding:4px 0;font-size:14.5px;color:var(--accent);font-weight:600}.aix.wide{border:1px dashed var(--accent);border-radius:8px;padding:6px 14px;margin:12px 0}.mod .aix summary{display:list-item;list-style:revert}.mod .aix summary::after{content:none}.aix[open]{padding-bottom:8px}
+.form label.full{grid-column:1/-1}
+@media print{.aib,.aix,.aic{display:none!important}}
+
 /* ตัวบอกสถานะและกล่องเน้น ตามรูปแบบเว็บ tsa */
 .side{border-top:6px solid var(--amber)}.brand{margin-bottom:4px;color:var(--accent)}main h1{color:var(--accent)}
 .engine{display:flex;align-items:center;gap:8px;margin:16px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted);line-height:1.5}
