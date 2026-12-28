@@ -44,6 +44,7 @@ details.ws,details.pl{border:1px solid var(--accent);border-radius:10px;backgrou
 .mx{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.mx b{flex:1 1 100%}.params .mx input{width:74px}.params .mx .sc{width:56px}.params.wide .mx label{justify-content:flex-start}.rcell .out ol{padding-left:22px}
 @media(min-width:861px) and (min-height:600px){main>.chips{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:8px 0}main h2{scroll-margin-top:64px}}
 @media(max-width:640px){.ws summary small{float:none;display:block}}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
 
 /* ตัวบอกสถานะและกล่องเน้น ตามรูปแบบเว็บ tsa */
 .side{border-top:6px solid var(--amber)}.brand{margin-bottom:4px;color:var(--accent)}main h1{color:var(--accent)}
