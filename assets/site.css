@@ -39,6 +39,12 @@ details.ws,details.pl{border:1px solid var(--accent);border-radius:10px;backgrou
 @media(max-width:640px){.bg{grid-template-columns:minmax(0,1fr)}.hb>div{grid-template-columns:minmax(80px,1.2fr) minmax(30px,1fr) auto 44px}main h1{font-size:26px}table.wt{display:block}table.wt td.in{min-width:150px}}
 @media print{.side,.act,.chapnav,.chips,.form,.params,.rcell .bar button,.prompt button,#report>h3{display:none!important}.shell{display:block}main{padding:0;max-width:none}body{background:#fff}.rcell,.ws,.board,table.t{break-inside:avoid}}
 
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:16px 0}.ex>b:first-child{color:var(--accent)}.ex table.t th{background:var(--code)}
+.params.qz{display:block;font-size:15px;background:var(--panel)}.qz fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}.qz legend{font-weight:600;padding:0;margin-bottom:2px}.params.qz label{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:9px;padding:4px 0;cursor:pointer}.qz input{flex:none;width:18px;height:18px;margin:4px 0}
+.mx{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.mx b{flex:1 1 100%}.params .mx input{width:74px}.params .mx .sc{width:56px}.params.wide .mx label{justify-content:flex-start}.rcell .out ol{padding-left:22px}
+@media(min-width:861px) and (min-height:600px){main>.chips{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:8px 0}main h2{scroll-margin-top:64px}}
+@media(max-width:640px){.ws summary small{float:none;display:block}}
+
 /* ตัวบอกสถานะและกล่องเน้น ตามรูปแบบเว็บ tsa */
 .side{border-top:6px solid var(--amber)}.brand{margin-bottom:4px;color:var(--accent)}main h1{color:var(--accent)}
 .engine{display:flex;align-items:center;gap:8px;margin:16px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted);line-height:1.5}
